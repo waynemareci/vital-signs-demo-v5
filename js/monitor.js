@@ -909,8 +909,8 @@
           setList(b.list, lists[k] || []);
         });
         this.fillAI(se, ans);
-        // A list row neither side has anything for (the Wazuh 5.0 knowledge
-        // base has no check / to-do lists yet) is left out.
+        // A list row neither side has anything for (some entries have no
+        // "what to check") is left out.
         ['check', 'todo'].forEach(function (k) {
           var aiList = se.ai && se.ai[k];
           K[k].row.hidden = !(e[k] && e[k].length) && !(aiList && aiList.length);
