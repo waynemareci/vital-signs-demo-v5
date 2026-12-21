@@ -10,8 +10,13 @@ window.KB_DEMO = [
   "title": "Administrator privileges assigned at logon",
   "meaning": "An account with administrator rights signed in, and Windows noted the extra powers it was given. This happens every time an administrator, service account or the machine itself signs in.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which account signed in, if it isn't one you know."
+  ],
+  "todo": [
+   "Nothing, for your own administrator accounts, services and the machine itself.",
+   "Remove administrator rights from accounts that no longer need them."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -24,8 +29,13 @@ window.KB_DEMO = [
   "title": "Browser extension installed",
   "meaning": "An add-on was installed in a web browser. Add-ons can read the pages you visit, so make sure each one is wanted and from a known maker.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which add-on, in which browser, and who added it."
+  ],
+  "todo": [
+   "Nothing, for add-ons you wanted from makers you know.",
+   "Remove any add-on nobody asked for."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -48,7 +58,10 @@ window.KB_DEMO = [
   "meaning": "A program registered itself as a source of security log entries. Windows' backup service (VSS) does this each time it runs.",
   "harmless": [],
   "check": [],
-  "todo": [],
+  "todo": [
+   "Nothing, for Windows' backup service.",
+   "Another program doing this: find out what it is."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -62,7 +75,10 @@ window.KB_DEMO = [
   "meaning": "A program removed itself as a source of security log entries. Windows' backup service (VSS) does this when it finishes.",
   "harmless": [],
   "check": [],
-  "todo": [],
+  "todo": [
+   "Nothing, for Windows' backup service.",
+   "Another program doing this: find out what it is."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -75,8 +91,13 @@ window.KB_DEMO = [
   "title": "Configuration modified",
   "meaning": "The machine's clock was changed. Windows corrects its clock from the internet on its own; a person changing the time can make logs misleading.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which program changed the clock, and by how much."
+  ],
+  "todo": [
+   "Nothing, for Windows' time service.",
+   "A person or program you don't know changing the time: find out why, since it can hide when things happened."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -94,8 +115,13 @@ window.KB_DEMO = [
   "title": "Critical severity vulnerability detected",
   "meaning": "Software on this machine has a known security flaw rated critical (9 or more out of 10): it can often be used from the network with no password. Update the software named in the finding as soon as you can.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which program and version (in the finding), and whether it's still needed."
+  ],
+  "todo": [
+   "Update that program now, or remove it if it isn't needed.",
+   "If there is no update yet, limit who can reach the machine until there is."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -108,8 +134,14 @@ window.KB_DEMO = [
   "title": "Event log cleared with wevtutil (Sysmon)",
   "meaning": "Someone ran Windows' event log tool, wevtutil. Clearing the logs wipes the record of what happened, which attackers do to cover their tracks. The same tool also installs log definitions for programs, which is harmless.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "The exact command in the finding: 'cl' or 'clear-log' clears a log; 'im' only installs log definitions.",
+   "Which account ran it."
+  ],
+  "todo": [
+   "Nothing, if it installs log definitions (an Office or program install).",
+   "If logs were cleared and nobody you know did it, treat the machine as possibly broken into: take it off the network and get help."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -139,8 +171,14 @@ window.KB_DEMO = [
   "title": "Existing service ImagePath modified",
   "meaning": "The program a Windows service runs was changed. Updates do this when a new version moves to a new folder; malware does it to run itself as a trusted service.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which service changed and the program it now runs.",
+   "Whether that program is in Program Files or Windows, or somewhere odd such as a user or Temp folder."
+  ],
+  "todo": [
+   "Nothing, for updates of software you use.",
+   "A service now running a program from a user or Temp folder, PowerShell or cmd.exe: treat it as Act now."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -178,8 +216,13 @@ window.KB_DEMO = [
   "title": "Explicit credentials used on this host",
   "meaning": "A program signed in as a different account by supplying its user name and password, like 'Run as'. Windows does this for scheduled tasks and saved passwords; used across the network, it can be someone moving from machine to machine.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which account was used, by which program, and from which address."
+  ],
+  "todo": [
+   "Nothing, for scheduled tasks, saved passwords and 'Run as' on the machine itself.",
+   "The same account used from machine to machine across the network, with no reason you know of: look into it as a possible break-in."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -197,8 +240,14 @@ window.KB_DEMO = [
   "title": "File created",
   "meaning": "A new file appeared in a folder Wazuh watches. Windows Update, driver installs and Office updates create files here all the time; a new program file from somewhere unexpected is worth a look.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which file appeared, where, and which program wrote it.",
+   "Whether something was being installed or updated at that time."
+  ],
+  "todo": [
+   "Nothing, for updates and installs you expected.",
+   "A new program file in a user, Temp or Startup folder from an unknown program: don't open it; scan the machine and find where it came from."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -300,8 +349,13 @@ window.KB_DEMO = [
   "title": "File deleted",
   "meaning": "A file was removed from a folder Wazuh watches. Windows clears out its own old task, log and install files regularly; deleted security or system files are worth a look.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which file was removed and which program removed it."
+  ],
+  "todo": [
+   "Nothing, for Windows clearing out its own old files.",
+   "If security software, logs or system files were deleted, find out who or what did it."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -407,8 +461,14 @@ window.KB_DEMO = [
   "title": "File modified",
   "meaning": "Wazuh watches important folders on each machine and reports when a file in them changes. Most changes are Windows and installed programs doing their normal work; a change to a system file by a program you don't recognise is worth a look.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which file changed (in the finding) and which program changed it.",
+   "Whether an update, install or change of yours happened at that time."
+  ],
+  "todo": [
+   "Nothing, if Windows, an update or your own change explains it.",
+   "If a system file was changed by a program you don't recognise, find out what that program is before anything else."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -510,8 +570,13 @@ window.KB_DEMO = [
   "title": "Files archived by a command-line archive tool (Sysmon)",
   "meaning": "An archive program such as WinRAR or 7-Zip ran from a command. Attackers pack files before stealing them; people also unpack downloads this way.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Who ran the archive tool, and which files went in or came out."
+  ],
+  "todo": [
+   "Nothing, for unpacking downloads or your own backups.",
+   "Many documents packed up by an account or program you don't expect: look into it as possible data theft."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -533,8 +598,13 @@ window.KB_DEMO = [
   "title": "High severity vulnerability detected",
   "meaning": "Software on this machine has a known security flaw rated high (7 to 8.9 out of 10). Most come from Windows itself or programs that are behind on updates; installing the latest updates usually clears them.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which program has the flaw; most often it's Windows itself."
+  ],
+  "todo": [
+   "Run Windows Update and update the named program; this clears most of them.",
+   "Programs nobody uses any more: remove them."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -547,8 +617,13 @@ window.KB_DEMO = [
   "title": "Local accounts listed with net user (Sysmon)",
   "meaning": "A program listed the machine's user accounts with the 'net user' command. Attackers do this to see who they could become; inventory tools do it too.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which program ran 'net user', and as which account."
+  ],
+  "todo": [
+   "Nothing, if it's the Wazuh agent or another inventory tool you run.",
+   "Run by a person or a program you don't recognise: find out who, since attackers look for accounts this way."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -566,8 +641,14 @@ window.KB_DEMO = [
   "title": "Logon failed",
   "meaning": "Someone tried to sign in and the password or account was wrong. One or two are usually a typo; many in a row, or tries from outside your network, can mean someone is guessing passwords.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which account was tried, from which address, and how many times.",
+   "Whether the address is inside your network or out on the internet."
+  ],
+  "todo": [
+   "Nothing, for a single typo.",
+   "Many tries, or tries from outside your network: check the account's password is strong, and block that address if you can."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -581,7 +662,9 @@ window.KB_DEMO = [
   "meaning": "Software on this machine has a known security flaw rated low (under 4 out of 10). Hard to use against you; normal updates will fix it.",
   "harmless": [],
   "check": [],
-  "todo": [],
+  "todo": [
+   "Nothing beyond normal updates."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -594,8 +677,13 @@ window.KB_DEMO = [
   "title": "NTLM authentication event",
   "meaning": "Windows checked an account's password using NTLM, an older sign-in method. Common on networks without a domain; many failures would be a concern.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Whether there are many failures for the same account."
+  ],
+  "todo": [
+   "Nothing, for occasional successful checks.",
+   "Many failures: treat them like failed sign-ins and check who is trying."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -608,8 +696,13 @@ window.KB_DEMO = [
   "title": "Registry Run key persistence set",
   "meaning": "A program added itself to the list that starts automatically when Windows starts or someone signs in. Browsers and installers do this; so does malware that wants to survive a restart. Check you recognise the program.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which program was added to start automatically, and where it lives."
+  ],
+  "todo": [
+   "Nothing, if you recognise it (browsers, drivers, apps you installed).",
+   "If you don't: switch it off in Task Manager's Startup tab and scan the machine."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -659,8 +752,13 @@ window.KB_DEMO = [
   "title": "Registry created",
   "meaning": "A new setting appeared in part of the Windows registry that Wazuh watches. Windows adds firewall rules, backup logs and service settings on its own; a new startup entry or service you don't recognise is worth a look.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which key was added and whether it names a program you recognise."
+  ],
+  "todo": [
+   "Nothing, for firewall rules and settings Windows adds itself.",
+   "A new startup entry or service you don't recognise: find the program it points to and check it's wanted."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -718,8 +816,13 @@ window.KB_DEMO = [
   "title": "Registry deleted",
   "meaning": "A setting was removed from part of the Windows registry that Wazuh watches. Windows tidies firewall and usage entries on its own; removed security settings are worth a look.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which key was removed."
+  ],
+  "todo": [
+   "Nothing, for Windows tidying firewall and usage entries.",
+   "If a security setting was removed, find out what removed it."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -777,8 +880,13 @@ window.KB_DEMO = [
   "title": "Registry modified",
   "meaning": "Wazuh watches key parts of the Windows registry (its settings store) and reports when one changes. Windows changes many of these on its own; a change to how a service or security setting works is worth a look.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which registry key changed (in the finding) and whether it belongs to Windows or a program you use."
+  ],
+  "todo": [
+   "Nothing, for Windows' own settings and updates.",
+   "If a service's or security setting changed and nobody made that change, look into which program did it."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -836,8 +944,13 @@ window.KB_DEMO = [
   "title": "Remote thread created in another process (Sysmon)",
   "meaning": "One program started running code inside another program. Malware does this to hide inside a trusted program; parts of Windows also do it as normal work.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which program started code in which other program."
+  ],
+  "todo": [
+   "Nothing, for Windows' own programs (such as dwm.exe and csrss.exe).",
+   "An unknown program injecting into a browser or system program: scan the machine and look into that program."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -855,8 +968,13 @@ window.KB_DEMO = [
   "title": "Run key or Winlogon autostart value set (Sysmon)",
   "meaning": "A program set something to run automatically at start or sign-in. Installers often do this once to finish their work; anything you don't recognise is worth a look.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which program was set to start automatically, and where it lives."
+  ],
+  "todo": [
+   "Nothing, for installers and programs you know.",
+   "If you don't recognise it: switch it off and scan the machine."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -906,8 +1024,13 @@ window.KB_DEMO = [
   "title": "Scheduled task created with schtasks.exe (Sysmon)",
   "meaning": "A program created a scheduled task, something Windows runs on a timetable. Office and other updaters do this; attackers use it to run their code again later.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "The task's name and the command it runs."
+  ],
+  "todo": [
+   "Nothing, for Office and other updaters you use.",
+   "A task running PowerShell, or a program from a user or Temp folder: look into it and remove it if nobody made it."
+  ],
   "cases": [
    {
     "answer": "none",
@@ -941,8 +1064,13 @@ window.KB_DEMO = [
   "title": "Software package updated",
   "meaning": "A program was installed or updated through Windows Installer. Normal after updates; an install nobody planned is worth asking about.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which program was installed or updated, if nobody planned it."
+  ],
+  "todo": [
+   "Nothing, for updates you expected.",
+   "An install nobody asked for: find out who or what installed it."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -956,7 +1084,9 @@ window.KB_DEMO = [
   "meaning": "Windows reported that an upgrade succeeded but didn't say which program. Usually Windows itself updating.",
   "harmless": [],
   "check": [],
-  "todo": [],
+  "todo": [
+   "Nothing."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -969,8 +1099,13 @@ window.KB_DEMO = [
   "title": "Successful user authentication",
   "meaning": "Someone or something signed in to the machine successfully. Machines, services and people sign in many times a day.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which account signed in, from where and at what time, if anything looks odd."
+  ],
+  "todo": [
+   "Nothing, for expected sign-ins.",
+   "A sign-in you can't explain: change that account's password and look at what it did afterwards."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -984,7 +1119,9 @@ window.KB_DEMO = [
   "meaning": "A background program (a service) started. Windows starts services as they are needed, many times a day.",
   "harmless": [],
   "check": [],
-  "todo": [],
+  "todo": [
+   "Nothing."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -997,8 +1134,13 @@ window.KB_DEMO = [
   "title": "System service stopped",
   "meaning": "A background program (a service) stopped. Windows starts and stops many services on its own, for example Software Protection and update helpers. A security service stopping is different and needs a look.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which service stopped (in the finding's title)."
+  ],
+  "todo": [
+   "Nothing, for Windows' routine services.",
+   "If antivirus, the firewall, the event log, Sysmon or the Wazuh agent stopped: start it again and find out why it stopped."
+  ],
   "cases": [
    {
     "answer": "act",
@@ -1037,7 +1179,9 @@ window.KB_DEMO = [
   "meaning": "Someone signed out of the machine. Recorded for completeness; no action needed.",
   "harmless": [],
   "check": [],
-  "todo": [],
+  "todo": [
+   "Nothing."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -1050,8 +1194,12 @@ window.KB_DEMO = [
   "title": "Vulnerability detected",
   "meaning": "Software on this machine has a known security flaw rated medium (4 to 6.9 out of 10). Normal updates usually fix these; no need to rush.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Which program has the flaw."
+  ],
+  "todo": [
+   "Let normal updates fix it; no need to rush."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -1065,7 +1213,9 @@ window.KB_DEMO = [
   "meaning": "A security flaw found earlier no longer applies, usually because the software was updated or removed. Good news.",
   "harmless": [],
   "check": [],
-  "todo": [],
+  "todo": [
+   "Nothing: a flaw has been fixed."
+  ],
   "cases": [],
   "reviewed": false
  },
@@ -1078,8 +1228,13 @@ window.KB_DEMO = [
   "title": "Windows registry key or value modified",
   "meaning": "Sysmon, a Microsoft monitoring tool, recorded a program changing a Windows setting. Programs do this constantly, so on its own it means little; Wazuh raises separate findings for the risky kinds, such as startup entries.",
   "harmless": [],
-  "check": [],
-  "todo": [],
+  "check": [
+   "Only if the finding mentions a Debugger value, Winlogon Shell or Userinit: which program made the change."
+  ],
+  "todo": [
+   "Nothing, normally.",
+   "A Debugger value or a Winlogon change by an unknown program can hijack how Windows starts programs: treat it as Act now."
+  ],
   "cases": [
    {
     "answer": "act",
